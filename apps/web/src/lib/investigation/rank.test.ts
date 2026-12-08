@@ -36,5 +36,35 @@ describe("missing blue water bottle ranking", () => {
     expect(ranked[1]!.overallScore).toBeGreaterThan(ranked[2]!.overallScore);
     expect(ranked[0]!.explanation.toLowerCase()).toContain("not ai");
     expect(ranked.every((item) => item.overallScore !== 0.78)).toBe(true);
+    const leader = ranked[0]!;
+    expect(leader.components.find((entry) => entry.component === "color")?.evidenceType).toBe("supporting");
+    const weakest = ranked[2]!;
+    expect(weakest.components.some((entry) => entry.evidenceType === "contradictory")).toBe(true);
+  });
+
+  it("drops duplicate candidate ids and breaks equal scores by id", () => {
+    const twinA = { ...bottleCandidates[1]!, id: "cand_dup_b" };
+    const twinB = { ...bottleCandidates[1]!, id: "cand_dup_a" };
+    const ranked = rankCandidates(bottleLost, [bottleCandidates[0]!, twinA, twinA, twinB]);
+    expect(ranked.map((item) => item.candidateId)).toEqual([
+      "cand_a_cafeteria",
+      "cand_dup_a",
+      "cand_dup_b",
+    ]);
+    expect(ranked[1]?.overallScore).toBe(ranked[2]?.overallScore);
+  });
+
+  it("still ranks a candidate when colour and brand are missing", () => {
+    const sparse = {
+      ...bottleCandidates[0]!,
+      id: "cand_sparse",
+      color: "",
+      brand: null,
+      distinctiveFeatures: "",
+    };
+    const ranked = rankCandidates(bottleLost, [sparse]);
+    expect(ranked).toHaveLength(1);
+    expect(ranked[0]?.components.find((entry) => entry.component === "color")?.evidenceType).toBe("missing");
+    expect(ranked[0]?.components.find((entry) => entry.component === "brand")?.evidenceType).toBe("missing");
   });
 });

@@ -3,6 +3,8 @@
 import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { submitOwnershipChallenge } from "@/app/actions/ownership";
+import { AssistantPanel } from "@/components/investigation/assistant-panel";
+import { briefInvestigation } from "@/lib/investigation/assistant";
 import { formatDateTime } from "@/lib/format";
 import {
   ensureDemoDatabase,
@@ -360,7 +362,8 @@ export function InvestigationWorkspace({ investigationId }: { investigationId: s
         </main>
 
         <aside className="min-h-0 overflow-y-auto border-t border-border bg-surface/60 p-4 xl:border-l xl:border-t-0">
-          <p className="text-[11px] uppercase tracking-[0.16em] text-muted">Next action</p>
+          <AssistantPanel brief={briefInvestigation(inv)} />
+          <p className="mt-5 text-[11px] uppercase tracking-[0.16em] text-muted">Next action</p>
           <h2 className="mt-1 font-[family-name:var(--font-manrope)] text-xl font-semibold capitalize">
             {inv.status.replaceAll("_", " ")}
           </h2>

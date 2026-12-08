@@ -37,11 +37,25 @@ apps/ai/.env
 *.swp
 *.swo
 
-# logs / coverage
+# logs / coverage / build output
 *.log
 coverage/
 .turbo/
 dist/
+build/
+out/
+.cache/
+.deps/
+venv/
+**/.venv/
+
+# large media — keep illustrated SVGs in apps/web/public
+*.mp4
+*.mov
+*.zip
+*.tar
+*.tar.gz
+*.7z
 
 # supabase
 supabase/.temp/

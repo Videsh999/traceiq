@@ -15,7 +15,14 @@ function scoreOf(components: BaselineComponent[], name: BaselineComponent["compo
  * Attribute score is a separate blend and is not the sort key.
  */
 export function rankCandidates(lost: ItemRecord, candidates: ItemRecord[]): RankedView[] {
-  const ranked = candidates.map((found) => {
+  const seen = new Set<string>();
+  const unique = candidates.filter((found) => {
+    if (seen.has(found.id)) return false;
+    seen.add(found.id);
+    return true;
+  });
+
+  const ranked = unique.map((found) => {
     const baseline = scoreBaselineMatch({
       lost: {
         categorySlug: lost.categorySlug,

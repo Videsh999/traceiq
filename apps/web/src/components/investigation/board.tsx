@@ -3,6 +3,8 @@
 import { useEffect, useMemo, useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
+import { AssistantPanel } from "@/components/investigation/assistant-panel";
+import { briefFacts, type CaseFacts } from "@/lib/investigation/assistant";
 import { deriveInvestigationAnalytics } from "@/lib/investigation/analytics";
 import { BOTTLE_CASE_ID } from "@/lib/investigation/bottle-case";
 import {
@@ -57,6 +59,17 @@ export function InvestigationBoard() {
   const [filter, setFilter] = useState<(typeof FILTERS)[number]["id"]>("all");
   const [openForm, setOpenForm] = useState(false);
   const [error, setError] = useState<string | null>(null);
+  const [draft, setDraft] = useState<CaseFacts>({
+    title: "",
+    description: "",
+    categorySlug: "bottles",
+    color: "",
+    brand: "",
+    locationText: "",
+    at: "",
+    distinctiveFeatures: "",
+  });
+  const intakeBrief = useMemo(() => briefFacts(draft, { kind: "intake" }), [draft]);
 
   useEffect(() => {
     ensureDemoDatabase();
@@ -179,26 +192,26 @@ export function InvestigationBoard() {
             onSubmit={(event) => {
               event.preventDefault();
               const form = new FormData(event.currentTarget);
-              const title = String(form.get("title") ?? "");
-              const description = String(form.get("description") ?? "");
-              const locationText = String(form.get("location") ?? "");
-              const at = String(form.get("at") ?? "");
+              const title = draft.title ?? "";
+              const description = draft.description ?? "";
+              const locationText = draft.locationText ?? "";
+              const at = draft.at ?? "";
               if (title.trim().length < 3 || description.trim().length < 10 || locationText.trim().length < 2 || !at) {
                 setError("Add a title, a description of at least 10 characters, a place, and a time.");
                 return;
               }
-              const categorySlug = String(form.get("category") ?? "bottles");
+              const categorySlug = draft.categorySlug ?? "bottles";
               const category = CATEGORIES.find((item) => item.slug === categorySlug) ?? CATEGORIES[0];
               const created = createDemoInvestigation({
                 title,
                 description,
-                color: String(form.get("color") ?? ""),
-                brand: String(form.get("brand") ?? ""),
+                color: draft.color ?? "",
+                brand: draft.brand ?? "",
                 categorySlug: category.slug,
                 categoryLabel: category.label,
                 locationText,
                 at: new Date(at).toISOString(),
-                distinctiveFeatures: String(form.get("features") ?? ""),
+                distinctiveFeatures: draft.distinctiveFeatures ?? "",
                 reporterName: String(form.get("reporter") ?? "You"),
               });
               router.push(`/investigate/${created.id}`);
@@ -207,26 +220,75 @@ export function InvestigationBoard() {
             <h2 className="sm:col-span-2 font-[family-name:var(--font-manrope)] text-xl font-semibold">
               Lost item
             </h2>
-            <input name="title" placeholder="Title" className="h-11 rounded-xl border border-border px-3 text-sm" required />
+            <input
+              name="title"
+              value={draft.title ?? ""}
+              onChange={(event) => setDraft((prev) => ({ ...prev, title: event.target.value }))}
+              placeholder="Title"
+              className="h-11 rounded-xl border border-border px-3 text-sm"
+              required
+            />
             <input name="reporter" placeholder="Your name" className="h-11 rounded-xl border border-border px-3 text-sm" />
             <textarea
               name="description"
+              value={draft.description ?? ""}
+              onChange={(event) => setDraft((prev) => ({ ...prev, description: event.target.value }))}
               placeholder="What does it look like, and where did you last see it?"
               className="min-h-24 rounded-xl border border-border px-3 py-2 text-sm sm:col-span-2"
               required
             />
-            <input name="color" placeholder="Colour" className="h-11 rounded-xl border border-border px-3 text-sm" />
-            <input name="brand" placeholder="Brand, if you know it" className="h-11 rounded-xl border border-border px-3 text-sm" />
-            <select name="category" className="h-11 rounded-xl border border-border px-3 text-sm">
+            <input
+              name="color"
+              value={draft.color ?? ""}
+              onChange={(event) => setDraft((prev) => ({ ...prev, color: event.target.value }))}
+              placeholder="Colour"
+              className="h-11 rounded-xl border border-border px-3 text-sm"
+            />
+            <input
+              name="brand"
+              value={draft.brand ?? ""}
+              onChange={(event) => setDraft((prev) => ({ ...prev, brand: event.target.value }))}
+              placeholder="Brand, if you know it"
+              className="h-11 rounded-xl border border-border px-3 text-sm"
+            />
+            <select
+              name="category"
+              value={draft.categorySlug ?? "bottles"}
+              onChange={(event) => setDraft((prev) => ({ ...prev, categorySlug: event.target.value }))}
+              className="h-11 rounded-xl border border-border px-3 text-sm"
+            >
               {CATEGORIES.map((category) => (
                 <option key={category.slug} value={category.slug}>
                   {category.label}
                 </option>
               ))}
             </select>
-            <input name="features" placeholder="Public distinctive features" className="h-11 rounded-xl border border-border px-3 text-sm" />
-            <input name="location" placeholder="Last seen location" className="h-11 rounded-xl border border-border px-3 text-sm" required />
-            <input name="at" type="datetime-local" className="h-11 rounded-xl border border-border px-3 text-sm" required />
+            <input
+              name="features"
+              value={draft.distinctiveFeatures ?? ""}
+              onChange={(event) => setDraft((prev) => ({ ...prev, distinctiveFeatures: event.target.value }))}
+              placeholder="Public distinctive features"
+              className="h-11 rounded-xl border border-border px-3 text-sm"
+            />
+            <input
+              name="location"
+              value={draft.locationText ?? ""}
+              onChange={(event) => setDraft((prev) => ({ ...prev, locationText: event.target.value }))}
+              placeholder="Last seen location"
+              className="h-11 rounded-xl border border-border px-3 text-sm"
+              required
+            />
+            <input
+              name="at"
+              type="datetime-local"
+              value={draft.at ?? ""}
+              onChange={(event) => setDraft((prev) => ({ ...prev, at: event.target.value }))}
+              className="h-11 rounded-xl border border-border px-3 text-sm"
+              required
+            />
+            <div className="sm:col-span-2">
+              <AssistantPanel brief={intakeBrief} />
+            </div>
             {error ? <p className="text-sm text-danger sm:col-span-2">{error}</p> : null}
             <button type="submit" className="h-11 rounded-xl bg-primary text-sm font-medium text-white sm:col-span-2">
               Create and open

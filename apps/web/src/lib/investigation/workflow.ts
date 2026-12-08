@@ -325,6 +325,8 @@ export function selectCandidate(inv: Investigation, candidateId: string, at: str
 }
 
 export function openOwnershipChallenge(inv: Investigation, at: string): Investigation {
+  if (!inv.rankings || inv.rankings.length === 0) return inv;
+  if (inv.verification.status !== "idle") return inv;
   const ownership = inv.agents.find((agent) => agent.id === "ownership_verification");
   return {
     ...inv,
@@ -362,6 +364,10 @@ export function applyOwnershipGrade(
   grade: OwnershipGrade,
   at: string
 ): Investigation {
+  const retryOrGrade = inv.verification.status === "pending";
+  const escalateFailed = inv.verification.status === "failed" && grade.status === "human_review";
+  if (!retryOrGrade && !escalateFailed) return inv;
+
   const ownership = inv.agents.find((agent) => agent.id === "ownership_verification");
   const passed = grade.status === "passed";
   const failed = grade.status === "failed";
@@ -424,6 +430,7 @@ export function decideHandover(
   decision: "approved" | "denied",
   at: string
 ): Investigation {
+  if (inv.humanApproval !== "pending") return inv;
   const approved = decision === "approved";
   return {
     ...inv,
@@ -463,6 +470,8 @@ export function scheduleRecovery(
   task: Omit<RecoveryState, "status" | "createdAt">,
   at: string
 ): Investigation {
+  if (inv.humanApproval !== "approved" || inv.recovery) return inv;
+  if (!task.location.trim() || !task.windowStart || !task.windowEnd) return inv;
   const recoveryAgent = inv.agents.find((agent) => agent.id === "recovery_coordinator");
   const recovery: RecoveryState = {
     ...task,
@@ -496,12 +505,20 @@ export function scheduleRecovery(
   };
 }
 
+const RECOVERY_NEXT: Record<RecoveryState["status"], RecoveryState["status"] | null> = {
+  scheduled: "ready",
+  ready: "handed_over",
+  handed_over: "recovered",
+  recovered: null,
+};
+
 export function advanceRecovery(
   inv: Investigation,
   nextStatus: RecoveryState["status"],
   at: string
 ): Investigation {
   if (!inv.recovery) return inv;
+  if (RECOVERY_NEXT[inv.recovery.status] !== nextStatus) return inv;
   const recoveryAgent = inv.agents.find((agent) => agent.id === "recovery_coordinator");
   const recovered = nextStatus === "recovered";
   const handed = nextStatus === "handed_over" || recovered;
