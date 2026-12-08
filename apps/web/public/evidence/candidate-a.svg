@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 400" role="img" aria-label="Illustrated blue insulated bottle found in the cafeteria">
+  <rect width="320" height="400" fill="#efe6d4"/>
+  <rect x="18" y="18" width="284" height="364" rx="18" fill="#fbf7f0" stroke="#e4d7bf"/>
+  <ellipse cx="168" cy="322" rx="48" ry="8" fill="#d9c7a4"/>
+  <path d="M136 98h64c8 0 14 8 14 18v166c0 22-16 40-46 40s-46-18-46-40V116c0-10 6-18 14-18z" fill="#1a6484"/>
+  <path d="M144 120h26c5 20 7 50 4 88-8 3-16 5-26 3-1-30-1-62-4-91z" fill="#4aa0bf" opacity="0.8"/>
+  <rect x="146" y="70" width="44" height="32" rx="8" fill="#c4a05a"/>
+  <rect x="156" y="60" width="24" height="14" rx="4" fill="#8d7340"/>
+  <rect x="154" y="214" width="26" height="14" rx="2" fill="#f4e7c4"/>
+  <text x="160" y="356" text-anchor="middle" font-family="Georgia, serif" font-size="13" fill="#6b5420">Candidate A · cafeteria</text>
+</svg>

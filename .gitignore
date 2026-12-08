@@ -1,0 +1,47 @@
+# dependencies
+node_modules/
+.pnp
+.pnp.js
+
+# vercel
+.vercel/
+
+# next
+apps/web/.next/
+apps/web/out/
+apps/web/build/
+
+# python
+apps/ai/.venv/
+apps/ai/.deps/
+apps/ai/__pycache__/
+apps/ai/**/__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# env — never commit secrets; keep *.example templates
+.env
+.env.*
+!.env.example
+!**/.env.example
+apps/web/.env.local
+apps/ai/.env
+*.pem
+
+# ide / os
+.DS_Store
+.idea/
+.vscode/
+*.swp
+*.swo
+
+# logs / coverage
+*.log
+coverage/
+.turbo/
+dist/
+
+# supabase
+supabase/.temp/

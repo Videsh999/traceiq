@@ -1,0 +1,111 @@
+@import "tailwindcss";
+
+:root {
+  /* TRACEIQ design tokens */
+  --primary: #063b2d;
+  --primary-soft: #0c5a46;
+  --accent: #d8b66a;
+  --accent-muted: #c4a05a;
+  --background: #f7f8f5;
+  --background-dark: #081b16;
+  --surface: #ffffff;
+  --surface-elevated: #ffffff;
+  --text: #17241f;
+  --text-muted: #5c6b64;
+  --border: #d9e0db;
+  --danger: #b42318;
+  --success: #0f7a4a;
+  --warning: #b54708;
+  --glass: rgba(255, 255, 255, 0.72);
+  --glass-dark: rgba(8, 27, 22, 0.72);
+  --ring: #0c5a46;
+
+  --background-token: var(--background);
+  --foreground-token: var(--text);
+}
+
+.dark {
+  --background: #081b16;
+  --surface: #0d241c;
+  --surface-elevated: #123028;
+  --text: #f2f5f3;
+  --text-muted: #9aada4;
+  --border: #1e3d33;
+  --glass: rgba(13, 36, 28, 0.75);
+  --primary: #1a7a5c;
+  --primary-soft: #24a078;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--text);
+  --color-primary: var(--primary);
+  --color-primary-soft: var(--primary-soft);
+  --color-accent: var(--accent);
+  --color-surface: var(--surface);
+  --color-muted: var(--text-muted);
+  --color-border: var(--border);
+  --color-danger: var(--danger);
+  --color-success: var(--success);
+  --color-warning: var(--warning);
+  --font-sans: var(--font-geist-sans);
+  --font-display: var(--font-manrope);
+  --font-mono: var(--font-geist-mono);
+}
+
+* {
+  border-color: var(--border);
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: var(--background);
+  color: var(--text);
+  font-family: var(--font-geist-sans), system-ui, sans-serif;
+  min-height: 100vh;
+}
+
+::selection {
+  background: color-mix(in oklab, var(--accent) 45%, transparent);
+  color: var(--text);
+}
+
+.glass {
+  background: var(--glass);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+}
+
+.mesh-bg {
+  background-color: var(--background);
+  background-image:
+    radial-gradient(ellipse 80% 50% at 20% -10%, color-mix(in oklab, var(--primary-soft) 28%, transparent), transparent),
+    radial-gradient(ellipse 60% 40% at 90% 10%, color-mix(in oklab, var(--accent) 18%, transparent), transparent),
+    radial-gradient(ellipse 50% 30% at 50% 100%, color-mix(in oklab, var(--primary) 12%, transparent), transparent);
+}
+
+.rise {
+  animation: rise 420ms ease;
+}
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.grid-fade {
+  background-image:
+    linear-gradient(to right, color-mix(in oklab, var(--border) 55%, transparent) 1px, transparent 1px),
+    linear-gradient(to bottom, color-mix(in oklab, var(--border) 55%, transparent) 1px, transparent 1px);
+  background-size: 48px 48px;
+  mask-image: radial-gradient(ellipse at center, black 20%, transparent 75%);
+}
