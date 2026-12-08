@@ -4,6 +4,7 @@ import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { submitOwnershipChallenge } from "@/app/actions/ownership";
 import { AssistantPanel } from "@/components/investigation/assistant-panel";
+import { EvidencePhoto } from "@/components/investigation/evidence-photo";
 import { briefInvestigation } from "@/lib/investigation/assistant";
 import { formatDateTime } from "@/lib/format";
 import {
@@ -236,10 +237,10 @@ export function InvestigationWorkspace({ investigationId }: { investigationId: s
             {inv.lost.title}
           </h1>
           <p className="mt-2 text-sm text-muted">{inv.summary}</p>
-          <img
+          <EvidencePhoto
             src={inv.lost.photo.src}
             alt={inv.lost.photo.alt}
-            className="mt-4 aspect-[4/5] w-full rounded-2xl border border-border object-cover"
+            className="mt-4 w-full"
           />
           <p className="mt-2 text-[11px] text-muted">{inv.lost.photo.caption}</p>
           <dl className="mt-4 space-y-2 text-sm">
@@ -664,7 +665,7 @@ function CandidateCard({
       onClick={onSelect}
       className={`rounded-2xl border p-3 text-left ${selected ? "border-primary bg-primary/5" : "border-border bg-surface"}`}
     >
-      <img src={candidate.photo.src} alt={candidate.photo.alt} className="aspect-[4/3] w-full rounded-xl object-cover" />
+      <EvidencePhoto src={candidate.photo.src} alt={candidate.photo.alt} variant="thumb" className="w-full" />
       <div className="mt-3 flex items-start justify-between gap-2">
         <h3 className="text-sm font-semibold">{candidate.title}</h3>
         <span className="text-sm font-semibold tabular-nums">

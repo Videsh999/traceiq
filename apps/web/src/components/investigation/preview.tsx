@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import Link from "next/link";
+import { EvidencePhoto } from "@/components/investigation/evidence-photo";
 import { bottleCandidates, bottleLost, BOTTLE_CASE_ID } from "@/lib/investigation/bottle-case";
 import { rankCandidates } from "@/lib/investigation/rank";
 import type { RankedView } from "@/lib/investigation/types";
@@ -45,10 +46,10 @@ export function InvestigationPreview() {
         <div className="mt-8 grid gap-4 lg:grid-cols-[0.9fr_1.1fr]">
           <article className="rounded-3xl border border-border bg-background p-4">
             <p className="text-[11px] uppercase tracking-[0.14em] text-muted">Lost report</p>
-            <img
+            <EvidencePhoto
               src={bottleLost.photo.src}
               alt={bottleLost.photo.alt}
-              className="mt-3 aspect-[4/5] w-full rounded-2xl object-cover"
+              className="mt-3 w-full"
             />
             <h3 className="mt-4 font-[family-name:var(--font-manrope)] text-xl font-semibold">
               {bottleLost.title}
@@ -65,10 +66,11 @@ export function InvestigationPreview() {
                 key={candidate.id}
                 className="grid grid-cols-[96px_1fr] gap-3 rounded-2xl border border-border bg-background p-3"
               >
-                <img
+                <EvidencePhoto
                   src={candidate.photo.src}
                   alt={candidate.photo.alt}
-                  className="h-28 w-full rounded-xl object-cover"
+                  variant="thumb"
+                  className="h-28 w-full"
                 />
                 <div>
                   <div className="flex items-start justify-between gap-3">

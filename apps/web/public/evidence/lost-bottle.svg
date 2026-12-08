@@ -1,4 +1,5 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 400" role="img" aria-label="Illustrated blue insulated water bottle">
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="320" height="400" viewBox="0 0 320 400" role="img" aria-label="Illustrated blue insulated water bottle">
   <rect width="320" height="400" fill="#e7efe9"/>
   <rect x="18" y="18" width="284" height="364" rx="18" fill="#f7f8f5" stroke="#d9e0db"/>
   <ellipse cx="160" cy="318" rx="46" ry="8" fill="#c5d5cc"/>
@@ -7,5 +8,5 @@
   <rect x="138" y="68" width="44" height="32" rx="8" fill="#d8b66a"/>
   <rect x="148" y="58" width="24" height="14" rx="4" fill="#8d7340"/>
   <rect x="146" y="210" width="28" height="16" rx="3" fill="#f4e7c4" stroke="#8d7340" stroke-width="1"/>
-  <text x="160" y="356" text-anchor="middle" font-family="Georgia, serif" font-size="13" fill="#5c6b64">Lost report · illustrated sample</text>
+  <text x="160" y="356" text-anchor="middle" font-family="Georgia, serif" font-size="13" fill="#5c6b64">Lost report - illustrated sample</text>
 </svg>

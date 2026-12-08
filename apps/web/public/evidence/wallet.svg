@@ -1,8 +1,9 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 400" role="img" aria-label="Illustrated black wallet">
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="320" height="400" viewBox="0 0 320 400" role="img" aria-label="Illustrated black wallet">
   <rect width="320" height="400" fill="#ece7df"/>
   <rect x="18" y="18" width="284" height="364" rx="18" fill="#f7f4ef" stroke="#e0d8cc"/>
   <rect x="78" y="140" width="164" height="110" rx="10" fill="#1c1f22"/>
   <rect x="78" y="176" width="164" height="28" fill="#3a342c"/>
   <rect x="96" y="154" width="36" height="8" rx="2" fill="#d8b66a"/>
-  <text x="160" y="300" text-anchor="middle" font-family="Georgia, serif" font-size="13" fill="#5c6b64">Catalogue sample · wallet</text>
+  <text x="160" y="300" text-anchor="middle" font-family="Georgia, serif" font-size="13" fill="#5c6b64">Catalogue sample - wallet</text>
 </svg>
