@@ -67,7 +67,7 @@ export default function HomePage() {
                 href={`/investigate/${BOTTLE_CASE_ID}`}
                 className="inline-flex h-12 items-center justify-center rounded-xl border border-border bg-surface px-7 text-sm font-medium tracking-wide transition hover:bg-background"
               >
-                EXPLORE LIVE DEMO
+                OPEN THE DEMO CASE
               </Link>
             </div>
           </div>

@@ -53,7 +53,7 @@ Primary judge path:
 - `/investigate/inv_bottle_blue` — bottle case: rank, explain, verify, recover
 - `/demo` — labelled demonstration entry
 
-Institution pages under `/app` are the live Supabase workspace. They stay gated behind real credentials and `DEMO_MODE=false`.
+Institution pages under `/app` use the labelled seed workspace while `DEMO_MODE=true` (the production default), including a demonstration staff view. They require a real session only when `DEMO_MODE=false` and Supabase is configured.
 
 ## Tech
 
